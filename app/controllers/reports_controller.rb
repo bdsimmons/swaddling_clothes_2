@@ -25,7 +25,7 @@ class ReportsController < ApplicationController
       .transform_values { |items| items.map { |(_, item), count| [item, count] }.to_h }
 
     # Visits by employee
-    @visits_by_employee = visits_scope.joins(:user).group("users.name").count
+    @visits_by_employee = visits_scope.left_joins(:user).group("COALESCE(users.name, 'Unassigned')").count
 
     # Visits by day of week
     @visits_by_day = visits_scope.group("EXTRACT(DOW FROM date)").count
