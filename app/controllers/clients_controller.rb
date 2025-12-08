@@ -3,8 +3,12 @@ class ClientsController < ApplicationController
 
   def index
     @clients = if params[:query].present?
-      Client.where("first_name ILIKE :q OR last_name ILIKE :q OR phone ILIKE :q",
-                   q: "%#{params[:query]}%")
+      query = params[:query].strip
+      # Search by full name (first + last), individual names, or phone
+      Client.where(
+        "CONCAT(first_name, ' ', last_name) ILIKE :q OR first_name ILIKE :q OR last_name ILIKE :q OR phone ILIKE :q",
+        q: "%#{query}%"
+      )
     else
       Client.all
     end.order(:last_name, :first_name)

@@ -1,0 +1,123 @@
+<!-- Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+  <div>
+    <h1 class="text-2xl font-bold text-slate-900">Reports</h1>
+    <p class="text-slate-500 text-sm mt-1">
+      <%= @start_date.strftime("%B %d, %Y") %> - <%= @end_date.strftime("%B %d, %Y") %>
+    </p>
+  </div>
+</div>
+
+<!-- Date Filter -->
+<div class="bg-white border-2 border-slate-200 p-4 mb-6">
+  <%= form_tag reports_path, method: :get, class: "flex flex-wrap gap-4 items-end" do %>
+    <div>
+      <%= label_tag :start_date, "Start Date", class: "block text-sm font-semibold text-slate-700 mb-1" %>
+      <%= date_field_tag :start_date, @start_date, class: "px-4 py-2 border-2 border-slate-300 focus:border-brand-500 focus:outline-none transition-colors" %>
+    </div>
+    <div>
+      <%= label_tag :end_date, "End Date", class: "block text-sm font-semibold text-slate-700 mb-1" %>
+      <%= date_field_tag :end_date, @end_date, class: "px-4 py-2 border-2 border-slate-300 focus:border-brand-500 focus:outline-none transition-colors" %>
+    </div>
+    <%= submit_tag "Filter", class: "px-5 py-2 bg-brand-800 text-white font-semibold border-2 border-slate-900 shadow-[2px_2px_0_0_#1e293b] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all cursor-pointer" %>
+  <% end %>
+</div>
+
+<!-- Summary Stats -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+  <div class="bg-white border-2 border-slate-900 shadow-[4px_4px_0_0_#1e293b] p-6">
+    <p class="text-4xl font-bold text-brand-800"><%= @total_visits %></p>
+    <p class="text-sm text-slate-500 font-medium uppercase tracking-wide mt-1">Total Visits</p>
+  </div>
+  <div class="bg-white border-2 border-slate-900 shadow-[4px_4px_0_0_#1e293b] p-6">
+    <p class="text-4xl font-bold text-brand-800"><%= @unique_clients %></p>
+    <p class="text-sm text-slate-500 font-medium uppercase tracking-wide mt-1">Unique Clients</p>
+  </div>
+  <div class="bg-white border-2 border-slate-900 shadow-[4px_4px_0_0_#1e293b] p-6">
+    <p class="text-4xl font-bold text-brand-800"><%= @total_items %></p>
+    <p class="text-sm text-slate-500 font-medium uppercase tracking-wide mt-1">Items Distributed</p>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <!-- Items by Category -->
+  <div class="bg-white border-2 border-slate-200 p-6">
+    <h2 class="text-lg font-bold text-slate-900 mb-4">Items by Category</h2>
+    <% if @items_by_category.any? %>
+      <div class="space-y-4">
+        <% @items_by_category.each do |category, items| %>
+          <div>
+            <h3 class="font-semibold text-slate-700 text-sm uppercase tracking-wide mb-2"><%= category %></h3>
+            <div class="space-y-1">
+              <% items.sort_by { |_, count| -count }.each do |item_name, count| %>
+                <div class="flex justify-between items-center py-1 border-b border-slate-100 last:border-0">
+                  <span class="text-slate-700"><%= item_name %></span>
+                  <span class="font-bold text-slate-900"><%= count %></span>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-slate-500 text-sm">No items distributed in this period.</p>
+    <% end %>
+  </div>
+
+  <!-- Visits by Employee -->
+  <div class="bg-white border-2 border-slate-200 p-6">
+    <h2 class="text-lg font-bold text-slate-900 mb-4">Visits by Employee</h2>
+    <% if @visits_by_employee.any? %>
+      <div class="space-y-2">
+        <% @visits_by_employee.sort_by { |_, count| -count }.each do |employee_name, count| %>
+          <div class="flex justify-between items-center py-2 border-b border-slate-100 last:border-0">
+            <span class="font-medium text-slate-700"><%= employee_name || "Unknown" %></span>
+            <span class="font-bold text-slate-900"><%= count %> <%= "visit".pluralize(count) %></span>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-slate-500 text-sm">No visits in this period.</p>
+    <% end %>
+  </div>
+</div>
+
+<!-- Recent Visits Table -->
+<div class="bg-white border-2 border-slate-900 shadow-[4px_4px_0_0_#1e293b] overflow-hidden mt-6">
+  <div class="px-4 py-3 bg-slate-50 border-b-2 border-slate-900">
+    <h2 class="font-bold text-slate-900">Recent Visits</h2>
+  </div>
+  <% if @visits.any? %>
+    <table class="w-full">
+      <thead class="bg-slate-50 border-b border-slate-200">
+        <tr>
+          <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase tracking-wider">Date</th>
+          <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase tracking-wider">Client</th>
+          <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase tracking-wider hidden sm:table-cell">Employee</th>
+          <th class="px-4 py-3 text-right text-xs font-bold text-slate-600 uppercase tracking-wider">Items</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <% @visits.order(date: :desc).limit(20).each do |visit| %>
+          <tr class="hover:bg-brand-50 transition-colors">
+            <td class="px-4 py-3 text-slate-600"><%= visit.date.strftime("%m/%d/%Y") %></td>
+            <td class="px-4 py-3">
+              <%= link_to visit.client.full_name, visit.client, class: "font-medium text-brand-700 hover:text-brand-900" %>
+            </td>
+            <td class="px-4 py-3 text-slate-600 hidden sm:table-cell"><%= visit.user&.name || "Unknown" %></td>
+            <td class="px-4 py-3 text-right font-bold text-slate-900"><%= visit.visit_items.sum(:amount) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <% if @visits.count > 20 %>
+      <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-center text-sm text-slate-500">
+        Showing 20 of <%= @visits.count %> visits
+      </div>
+    <% end %>
+  <% else %>
+    <div class="p-8 text-center text-slate-500">
+      No visits in this period.
+    </div>
+  <% end %>
+</div>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_08_184513) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_08_204528) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -47,6 +47,7 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_08_184513) do
     t.string "state"
     t.datetime "updated_at", null: false
     t.string "zip"
+    t.index ["first_name", "last_name", "phone"], name: "index_clients_on_name_and_phone", unique: true
   end
 
   create_table "items", force: :cascade do |t|

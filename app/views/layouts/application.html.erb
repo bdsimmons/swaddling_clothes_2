@@ -41,11 +41,24 @@
                 <%= link_to "Clients", clients_path,
                     class: "px-4 py-2 text-slate-700 font-medium hover:bg-brand-50 hover:text-brand-800 rounded-md transition-colors" %>
                 <% if current_user&.admin? %>
-                  <%= link_to "Items", items_path,
-                      class: "px-4 py-2 text-slate-700 font-medium hover:bg-brand-50 hover:text-brand-800 rounded-md transition-colors" %>
-                  <%= link_to "Categories", categories_path,
-                      class: "px-4 py-2 text-slate-700 font-medium hover:bg-brand-50 hover:text-brand-800 rounded-md transition-colors" %>
-                  <%= link_to "Users", users_path,
+                  <!-- Admin dropdown -->
+                  <details class="relative" id="manage-dropdown" style="position: relative;">
+                    <summary class="px-4 py-2 text-slate-700 font-medium hover:bg-brand-50 hover:text-brand-800 rounded-md transition-colors inline-flex items-center gap-1 cursor-pointer" style="list-style: none;">
+                      Manage
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                      </svg>
+                    </summary>
+                    <div class="w-48 z-50 bg-white border-2 border-slate-900 shadow-[4px_4px_0_0_#1e293b]" style="position: absolute; left: 0; top: 100%; margin-top: 4px;">
+                      <%= link_to "Items", items_path,
+                          class: "block px-4 py-2 text-slate-700 font-medium hover:bg-brand-50 hover:text-brand-800 transition-colors" %>
+                      <%= link_to "Categories", categories_path,
+                          class: "block px-4 py-2 text-slate-700 font-medium hover:bg-brand-50 hover:text-brand-800 transition-colors" %>
+                      <%= link_to "Users", users_path,
+                          class: "block px-4 py-2 text-slate-700 font-medium hover:bg-brand-50 hover:text-brand-800 transition-colors" %>
+                    </div>
+                  </details>
+                  <%= link_to "Reports", reports_path,
                       class: "px-4 py-2 text-slate-700 font-medium hover:bg-brand-50 hover:text-brand-800 rounded-md transition-colors" %>
                 <% end %>
               </div>
@@ -77,10 +90,12 @@
                 class: "px-3 py-1.5 text-sm font-medium text-slate-700 bg-slate-100 rounded whitespace-nowrap" %>
             <% if current_user&.admin? %>
               <%= link_to "Items", items_path,
-                  class: "px-3 py-1.5 text-sm font-medium text-slate-700 bg-slate-100 rounded whitespace-nowrap" %>
+                  class: "px-3 py-1.5 text-sm font-medium text-slate-600 bg-slate-50 border border-slate-200 rounded whitespace-nowrap" %>
               <%= link_to "Categories", categories_path,
-                  class: "px-3 py-1.5 text-sm font-medium text-slate-700 bg-slate-100 rounded whitespace-nowrap" %>
+                  class: "px-3 py-1.5 text-sm font-medium text-slate-600 bg-slate-50 border border-slate-200 rounded whitespace-nowrap" %>
               <%= link_to "Users", users_path,
+                  class: "px-3 py-1.5 text-sm font-medium text-slate-600 bg-slate-50 border border-slate-200 rounded whitespace-nowrap" %>
+              <%= link_to "Reports", reports_path,
                   class: "px-3 py-1.5 text-sm font-medium text-slate-700 bg-slate-100 rounded whitespace-nowrap" %>
             <% end %>
           </div>
