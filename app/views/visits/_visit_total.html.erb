@@ -1,3 +1,4 @@
-<p class="text-2xl font-bold text-indigo-600">
-  <%= @visit.visit_items.sum(:amount) %> items
-</p>
+<div class="text-right">
+  <p class="text-3xl font-bold text-brand-800"><%= @visit.visit_items.sum(:amount) %></p>
+  <p class="text-sm text-slate-500 font-medium uppercase tracking-wide">Items</p>
+</div>

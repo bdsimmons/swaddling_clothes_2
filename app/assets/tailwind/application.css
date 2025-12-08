@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* Swaddling Clothes Brand Theme */
+@theme {
+  /* Brand Colors */
+  --color-brand-900: #1a4a66;
+  --color-brand-800: #21587b;
+  --color-brand-700: #2a6a91;
+  --color-brand-600: #34698b;
+  --color-brand-500: #3e71b7;
+  --color-brand-400: #5a8bc4;
+  --color-brand-300: #70b3d0;
+  --color-brand-200: #a3d1e5;
+  --color-brand-100: #c7ddf1;
+  --color-brand-50: #f1f7f9;
+
+  /* Accent Colors */
+  --color-accent-600: #2d5a7b;
+  --color-accent-500: #34698b;
+  --color-accent-400: #4a7fa0;
+
+  /* Neutral Colors */
+  --color-slate-900: #1e293b;
+  --color-slate-800: #334155;
+  --color-slate-700: #475569;
+  --color-slate-600: #64748b;
+  --color-slate-500: #8c8c8c;
+  --color-slate-400: #94a3b8;
+  --color-slate-300: #cbd5e1;
+  --color-slate-200: #e2e8f0;
+  --color-slate-100: #f1f5f9;
+  --color-slate-50: #f8fafc;
+
+  /* Font */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom utility classes for brutalist-modern style */
+@layer components {
+  /* Strong borders for brutalist feel */
+  .border-brutal {
+    border-width: 2px;
+    border-color: var(--color-slate-900);
+  }
+
+  /* Card with shadow */
+  .card {
+    background-color: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+  }
+
+  .card-brutal {
+    background-color: white;
+    border: 2px solid var(--color-slate-900);
+    box-shadow: 4px 4px 0 var(--color-slate-900);
+  }
+
+  /* Primary button */
+  .btn-primary {
+    background-color: var(--color-brand-800);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    font-weight: 500;
+    transition: background-color 0.15s;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-brand-700);
+  }
+
+  /* Brutalist button */
+  .btn-brutal {
+    background-color: var(--color-brand-800);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--color-slate-900);
+    box-shadow: 3px 3px 0 var(--color-slate-900);
+    font-weight: 600;
+    transition: all 0.1s;
+  }
+
+  .btn-brutal:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 var(--color-slate-900);
+  }
+
+  .btn-brutal:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--color-slate-900);
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    background-color: white;
+    color: var(--color-slate-700);
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-slate-300);
+    border-radius: 0.375rem;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--color-slate-50);
+    border-color: var(--color-slate-400);
+  }
+
+  /* Input fields */
+  .input {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-slate-300);
+    border-radius: 0.375rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .input:focus {
+    outline: none;
+    border-color: var(--color-brand-500);
+    box-shadow: 0 0 0 3px rgba(62, 113, 183, 0.1);
+  }
+
+  /* Brutalist input */
+  .input-brutal {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--color-slate-900);
+    background-color: white;
+  }
+
+  .input-brutal:focus {
+    outline: none;
+    box-shadow: 3px 3px 0 var(--color-brand-500);
+  }
+}

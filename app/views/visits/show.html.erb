@@ -1,53 +1,73 @@
+<!-- Breadcrumb -->
 <div class="mb-6">
-  <%= link_to "&larr; Back to #{@visit.client.full_name}".html_safe, @visit.client, class: "text-indigo-600 hover:text-indigo-800" %>
+  <%= link_to @visit.client, class: "inline-flex items-center gap-1 text-slate-500 hover:text-brand-700 transition-colors" do %>
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+    </svg>
+    Back to <%= @visit.client.full_name %>
+  <% end %>
 </div>
 
-<div class="bg-white rounded-lg shadow p-6 mb-6">
-  <div class="flex justify-between items-center">
+<!-- Visit header -->
+<div class="bg-white border-2 border-slate-900 shadow-[4px_4px_0_0_#1e293b] p-4 sm:p-6 mb-6">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
     <div>
-      <h1 class="text-2xl font-bold text-gray-800"><%= @visit.client.full_name %></h1>
-      <p class="text-gray-600">Visit on <%= @visit.date.strftime("%B %d, %Y") %></p>
+      <h1 class="text-xl sm:text-2xl font-bold text-slate-900"><%= @visit.client.full_name %></h1>
+      <p class="text-slate-500">
+        <span class="font-medium"><%= @visit.date.strftime("%B %d, %Y") %></span>
+        &middot; Visit by <%= @visit.user&.name || "Unknown" %>
+      </p>
     </div>
-    <div id="visit_total" class="text-right">
+    <div id="visit_total">
       <%= render "visit_total" %>
     </div>
   </div>
 </div>
 
+<!-- Main content: Items + Cart -->
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-  <div class="lg:col-span-2">
-    <h2 class="text-xl font-semibold text-gray-800 mb-4">Available Items</h2>
+  <!-- Available Items (left/main column) -->
+  <div class="lg:col-span-2 space-y-4">
+    <h2 class="text-lg font-bold text-slate-900">Available Items</h2>
 
     <% @categories.each do |category| %>
-      <div class="bg-white rounded-lg shadow mb-4">
-        <div class="bg-gray-50 px-4 py-3 border-b">
-          <h3 class="font-semibold text-gray-700"><%= category.name %></h3>
+      <% available_items = category.items.available.order(:name) %>
+      <% next if available_items.empty? %>
+
+      <div class="bg-white border-2 border-slate-200">
+        <!-- Category header -->
+        <div class="px-4 py-3 bg-slate-50 border-b-2 border-slate-200">
+          <h3 class="font-bold text-slate-700 uppercase text-sm tracking-wide"><%= category.name %></h3>
         </div>
-        <div class="p-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <% category.items.available.order(:name).each do |item| %>
-              <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                <span class="font-medium text-gray-800"><%= item.name %></span>
-                <%= button_to visit_visit_items_path(@visit, item_id: item.id),
-                    method: :post,
-                    class: "bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 text-sm font-medium",
-                    data: { turbo_stream: true } do %>
-                  + Add
-                <% end %>
-              </div>
-            <% end %>
-          </div>
+
+        <!-- Items grid -->
+        <div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <% available_items.each do |item| %>
+            <div class="flex items-center justify-between p-3 bg-slate-50 border border-slate-200 hover:border-brand-300 hover:bg-brand-50 transition-colors">
+              <span class="font-medium text-slate-800"><%= item.name %></span>
+              <%= button_to visit_visit_items_path(@visit, item_id: item.id),
+                  method: :post,
+                  class: "px-4 py-2 bg-brand-800 text-white text-sm font-semibold border-2 border-slate-900 hover:bg-brand-700 active:translate-y-px transition-all",
+                  data: { turbo_stream: true } do %>
+                + Add
+              <% end %>
+            </div>
+          <% end %>
         </div>
       </div>
     <% end %>
   </div>
 
-  <div>
-    <div class="bg-white rounded-lg shadow sticky top-6">
-      <div class="bg-indigo-600 text-white px-4 py-3 rounded-t-lg">
-        <h2 class="font-semibold">Cart</h2>
+  <!-- Cart (right column) -->
+  <div class="lg:col-span-1">
+    <div class="bg-white border-2 border-slate-900 shadow-[4px_4px_0_0_#1e293b] sticky top-24">
+      <!-- Cart header -->
+      <div class="px-4 py-3 bg-brand-800 border-b-2 border-slate-900">
+        <h2 class="font-bold text-white uppercase text-sm tracking-wide">Cart</h2>
       </div>
-      <div id="visit_items" class="p-4">
+
+      <!-- Cart items -->
+      <div id="visit_items" class="p-4 max-h-[60vh] overflow-y-auto">
         <%= render "visit_items" %>
       </div>
     </div>

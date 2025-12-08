@@ -1,38 +1,65 @@
-<div class="flex justify-between items-center mb-6">
-  <h1 class="text-2xl font-bold text-gray-800">Items</h1>
-  <%= link_to "New Item", new_item_path, class: "bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700" %>
+<!-- Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+  <div>
+    <h1 class="text-2xl font-bold text-slate-900">Items</h1>
+    <p class="text-slate-500 text-sm mt-1"><%= @items.count %> <%= "item".pluralize(@items.count) %></p>
+  </div>
+  <%= link_to new_item_path,
+      class: "inline-flex items-center gap-2 px-4 py-2 bg-brand-800 text-white font-semibold border-2 border-slate-900 shadow-[2px_2px_0_0_#1e293b] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all" do %>
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+    </svg>
+    New Item
+  <% end %>
 </div>
 
-<div class="bg-white rounded-lg shadow overflow-hidden">
-  <table class="min-w-full divide-y divide-gray-200">
-    <thead class="bg-gray-50">
-      <tr>
-        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Name</th>
-        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Category</th>
-        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Default Amount</th>
-        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Available</th>
-        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
-      </tr>
-    </thead>
-    <tbody class="bg-white divide-y divide-gray-200">
-      <% @items.each do |item| %>
-        <tr class="hover:bg-gray-50">
-          <td class="px-6 py-4 font-medium"><%= item.name %></td>
-          <td class="px-6 py-4 text-gray-600"><%= item.category&.name %></td>
-          <td class="px-6 py-4 text-gray-600"><%= item.default_amount || 1 %></td>
-          <td class="px-6 py-4">
-            <% if item.available? %>
-              <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Yes</span>
-            <% else %>
-              <span class="px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">No</span>
-            <% end %>
-          </td>
-          <td class="px-6 py-4 space-x-2">
-            <%= link_to "Edit", edit_item_path(item), class: "text-indigo-600 hover:text-indigo-800" %>
-            <%= button_to "Delete", item, method: :delete, class: "text-red-600 hover:text-red-800", data: { turbo_confirm: "Are you sure?" } %>
-          </td>
+<% if @items.any? %>
+  <div class="bg-white border-2 border-slate-900 shadow-[4px_4px_0_0_#1e293b] overflow-hidden">
+    <table class="w-full">
+      <thead class="bg-slate-50 border-b-2 border-slate-900">
+        <tr>
+          <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase tracking-wider">Name</th>
+          <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase tracking-wider hidden sm:table-cell">Category</th>
+          <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase tracking-wider hidden md:table-cell">Default Qty</th>
+          <th class="px-4 py-3 text-left text-xs font-bold text-slate-600 uppercase tracking-wider">Status</th>
+          <th class="px-4 py-3 text-right text-xs font-bold text-slate-600 uppercase tracking-wider">Actions</th>
         </tr>
-      <% end %>
-    </tbody>
-  </table>
-</div>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        <% @items.each do |item| %>
+          <tr class="hover:bg-brand-50 transition-colors">
+            <td class="px-4 py-4">
+              <span class="font-semibold text-slate-900"><%= item.name %></span>
+              <span class="block text-sm text-slate-500 sm:hidden"><%= item.category&.name %></span>
+            </td>
+            <td class="px-4 py-4 text-slate-600 hidden sm:table-cell"><%= item.category&.name || "—" %></td>
+            <td class="px-4 py-4 text-slate-600 hidden md:table-cell"><%= item.default_amount || 1 %></td>
+            <td class="px-4 py-4">
+              <% if item.available? %>
+                <span class="inline-flex px-2 py-1 text-xs font-bold border-2 border-green-600 bg-green-50 text-green-700">Available</span>
+              <% else %>
+                <span class="inline-flex px-2 py-1 text-xs font-bold border-2 border-slate-400 bg-slate-50 text-slate-600">Unavailable</span>
+              <% end %>
+            </td>
+            <td class="px-4 py-4 text-right">
+              <div class="flex items-center justify-end gap-3">
+                <%= link_to "Edit", edit_item_path(item), class: "text-brand-600 hover:text-brand-800 font-medium" %>
+                <%= button_to item, method: :delete, class: "text-red-600 hover:text-red-800 font-medium", data: { turbo_confirm: "Are you sure you want to delete this item?" } do %>
+                  Delete
+                <% end %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <div class="bg-white border-2 border-slate-200 p-12 text-center">
+    <svg class="w-12 h-12 text-slate-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+    </svg>
+    <p class="text-slate-500 mb-4">No items yet</p>
+    <%= link_to "Create your first item", new_item_path, class: "text-brand-600 hover:text-brand-800 font-medium" %>
+  </div>
+<% end %>
