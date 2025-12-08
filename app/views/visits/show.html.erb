@@ -1,0 +1,55 @@
+<div class="mb-6">
+  <%= link_to "&larr; Back to #{@visit.client.full_name}".html_safe, @visit.client, class: "text-indigo-600 hover:text-indigo-800" %>
+</div>
+
+<div class="bg-white rounded-lg shadow p-6 mb-6">
+  <div class="flex justify-between items-center">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-800"><%= @visit.client.full_name %></h1>
+      <p class="text-gray-600">Visit on <%= @visit.date.strftime("%B %d, %Y") %></p>
+    </div>
+    <div id="visit_total" class="text-right">
+      <%= render "visit_total" %>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <div class="lg:col-span-2">
+    <h2 class="text-xl font-semibold text-gray-800 mb-4">Available Items</h2>
+
+    <% @categories.each do |category| %>
+      <div class="bg-white rounded-lg shadow mb-4">
+        <div class="bg-gray-50 px-4 py-3 border-b">
+          <h3 class="font-semibold text-gray-700"><%= category.name %></h3>
+        </div>
+        <div class="p-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <% category.items.available.order(:name).each do |item| %>
+              <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <span class="font-medium text-gray-800"><%= item.name %></span>
+                <%= button_to visit_visit_items_path(@visit, item_id: item.id),
+                    method: :post,
+                    class: "bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 text-sm font-medium",
+                    data: { turbo_stream: true } do %>
+                  + Add
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div>
+    <div class="bg-white rounded-lg shadow sticky top-6">
+      <div class="bg-indigo-600 text-white px-4 py-3 rounded-t-lg">
+        <h2 class="font-semibold">Cart</h2>
+      </div>
+      <div id="visit_items" class="p-4">
+        <%= render "visit_items" %>
+      </div>
+    </div>
+  </div>
+</div>

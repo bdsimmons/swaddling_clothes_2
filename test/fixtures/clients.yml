@@ -1,0 +1,33 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  first_name: MyString
+  last_name: MyString
+  address: MyString
+  city: MyString
+  state: MyString
+  zip: MyString
+  phone: MyString
+  email: MyString
+  contact_preference: MyString
+  is_pregnant: false
+  referral_source: MyString
+  has_home_church: false
+  interested_in_our_congregation: false
+  current_needs: MyText
+
+two:
+  first_name: MyString
+  last_name: MyString
+  address: MyString
+  city: MyString
+  state: MyString
+  zip: MyString
+  phone: MyString
+  email: MyString
+  contact_preference: MyString
+  is_pregnant: false
+  referral_source: MyString
+  has_home_church: false
+  interested_in_our_congregation: false
+  current_needs: MyText

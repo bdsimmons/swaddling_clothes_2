@@ -1,0 +1,28 @@
+<% if @visit.visit_items.any? %>
+  <ul class="divide-y divide-gray-200">
+    <% @visit.visit_items.includes(:item).each do |visit_item| %>
+      <li class="py-3" id="<%= dom_id(visit_item) %>">
+        <div class="flex justify-between items-center">
+          <span class="font-medium text-gray-800"><%= visit_item.item.name %></span>
+          <div class="flex items-center space-x-2">
+            <%= button_to visit_visit_item_path(@visit, visit_item, change: -1),
+                method: :patch,
+                class: "w-8 h-8 flex items-center justify-center bg-gray-200 rounded-full hover:bg-gray-300 text-lg font-bold",
+                data: { turbo_stream: true } do %>
+              −
+            <% end %>
+            <span class="w-8 text-center font-semibold text-lg"><%= visit_item.amount %></span>
+            <%= button_to visit_visit_item_path(@visit, visit_item, change: 1),
+                method: :patch,
+                class: "w-8 h-8 flex items-center justify-center bg-gray-200 rounded-full hover:bg-gray-300 text-lg font-bold",
+                data: { turbo_stream: true } do %>
+              +
+            <% end %>
+          </div>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="text-gray-500 text-center py-4">No items yet. Click "+ Add" to add items.</p>
+<% end %>

@@ -1,0 +1,79 @@
+<div class="mb-6">
+  <%= link_to "&larr; Back to Clients".html_safe, clients_path, class: "text-indigo-600 hover:text-indigo-800" %>
+</div>
+
+<div class="bg-white rounded-lg shadow p-6 mb-6">
+  <div class="flex justify-between items-start mb-4">
+    <h1 class="text-2xl font-bold text-gray-800"><%= @client.full_name %></h1>
+    <div class="space-x-2">
+      <%= link_to "Edit", edit_client_path(@client), class: "bg-gray-200 text-gray-700 px-3 py-1 rounded hover:bg-gray-300" %>
+      <%= link_to "Start Visit", new_client_visit_path(@client), class: "bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 font-medium" %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-600">
+    <div>
+      <p><strong>Phone:</strong> <%= @client.phone || "Not provided" %></p>
+      <p><strong>Email:</strong> <%= @client.email || "Not provided" %></p>
+      <p><strong>Contact Preference:</strong> <%= @client.contact_preference || "Not specified" %></p>
+    </div>
+    <div>
+      <p><strong>Address:</strong> <%= [@client.address, @client.city, @client.state, @client.zip].compact.join(", ").presence || "Not provided" %></p>
+      <p><strong>Pregnant:</strong> <%= @client.is_pregnant ? "Yes" : "No" %></p>
+      <p><strong>Referral:</strong> <%= @client.referral_source || "Not specified" %></p>
+    </div>
+  </div>
+
+  <% if @client.current_needs.present? %>
+    <div class="mt-4 p-3 bg-yellow-50 rounded">
+      <strong>Current Needs:</strong> <%= @client.current_needs %>
+    </div>
+  <% end %>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <div class="bg-white rounded-lg shadow p-6">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-xl font-semibold text-gray-800">Children</h2>
+      <%= link_to "Add Child", new_client_child_path(@client), class: "text-indigo-600 hover:text-indigo-800 text-sm" %>
+    </div>
+
+    <% if @client.children.any? %>
+      <ul class="divide-y divide-gray-200">
+        <% @client.children.each do |child| %>
+          <li class="py-3 flex justify-between items-center">
+            <div>
+              <span class="font-medium"><%= child.first_name %> <%= child.last_name %></span>
+              <% if child.formatted_age %>
+                <span class="text-gray-500 text-sm">(<%= child.formatted_age %>)</span>
+              <% end %>
+            </div>
+            <%= link_to "Edit", edit_child_path(child), class: "text-gray-500 hover:text-gray-700 text-sm" %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="text-gray-500">No children registered.</p>
+    <% end %>
+  </div>
+
+  <div class="bg-white rounded-lg shadow p-6">
+    <h2 class="text-xl font-semibold text-gray-800 mb-4">Recent Visits</h2>
+
+    <% if @client.visits.any? %>
+      <ul class="divide-y divide-gray-200">
+        <% @client.visits.limit(10).each do |visit| %>
+          <li class="py-3 flex justify-between items-center">
+            <div>
+              <%= link_to visit.date.strftime("%B %d, %Y"), visit, class: "text-indigo-600 hover:text-indigo-800" %>
+              <span class="text-gray-500 text-sm">(<%= visit.visit_items.sum(:amount) %> items)</span>
+            </div>
+            <span class="text-gray-400 text-sm">by <%= visit.user&.name || "Unknown" %></span>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="text-gray-500">No visits yet.</p>
+    <% end %>
+  </div>
+</div>

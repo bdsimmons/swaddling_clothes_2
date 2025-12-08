@@ -1,0 +1,28 @@
+<div class="flex justify-between items-center mb-6">
+  <h1 class="text-2xl font-bold text-gray-800">Categories</h1>
+  <%= link_to "New Category", new_category_path, class: "bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700" %>
+</div>
+
+<div class="bg-white rounded-lg shadow overflow-hidden">
+  <table class="min-w-full divide-y divide-gray-200">
+    <thead class="bg-gray-50">
+      <tr>
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Name</th>
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Items</th>
+        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+      </tr>
+    </thead>
+    <tbody class="bg-white divide-y divide-gray-200">
+      <% @categories.each do |category| %>
+        <tr class="hover:bg-gray-50">
+          <td class="px-6 py-4 font-medium"><%= category.name %></td>
+          <td class="px-6 py-4 text-gray-600"><%= category.items.count %></td>
+          <td class="px-6 py-4 space-x-2">
+            <%= link_to "Edit", edit_category_path(category), class: "text-indigo-600 hover:text-indigo-800" %>
+            <%= button_to "Delete", category, method: :delete, class: "text-red-600 hover:text-red-800", data: { turbo_confirm: "Are you sure?" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

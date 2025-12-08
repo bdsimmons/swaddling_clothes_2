@@ -1,0 +1,45 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-100 -mt-6">
+  <div class="max-w-md w-full">
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-gray-800">Swaddling Clothes</h1>
+      <p class="text-gray-600 mt-2">Sign in to continue</p>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+      <% if alert = flash[:alert] %>
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+          <%= alert %>
+        </div>
+      <% end %>
+
+      <% if notice = flash[:notice] %>
+        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+          <%= notice %>
+        </div>
+      <% end %>
+
+      <%= form_with url: session_url, class: "space-y-4" do |form| %>
+        <div>
+          <%= form.label :email_address, "Email", class: "block text-sm font-medium text-gray-700" %>
+          <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username",
+              value: params[:email_address],
+              class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" %>
+        </div>
+
+        <div>
+          <%= form.label :password, class: "block text-sm font-medium text-gray-700" %>
+          <%= form.password_field :password, required: true, autocomplete: "current-password", maxlength: 72,
+              class: "mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" %>
+        </div>
+
+        <div>
+          <%= form.submit "Sign in", class: "w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 font-medium cursor-pointer" %>
+        </div>
+
+        <div class="text-center text-sm">
+          <%= link_to "Forgot password?", new_password_path, class: "text-indigo-600 hover:text-indigo-800" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
