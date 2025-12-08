@@ -1,2 +1,2 @@
-web: bundle exec thrust bin/rails server -p ${PORT:-3000}
+web: bundle exec puma -C config/puma.rb
 worker: bundle exec rails solid_queue:start
